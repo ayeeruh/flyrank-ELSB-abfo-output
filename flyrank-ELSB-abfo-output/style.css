@@ -1,0 +1,125 @@
+/* Colors and fonts from the identity kit */
+:root {
+  --main: #23408E;
+  --text: #161B2B;
+  --background: #F7F9FC;
+  --accent: #FFC83D;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 1.25rem/1.45 Figtree, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, .chip, .strip {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+header {
+  position: absolute;
+  z-index: 2;
+  top: 1.5rem;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+main { flex: 1; display: flex; flex-direction: column; }
+
+/* Photo and headline */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  min-height: 34rem;
+}
+
+.figure { position: relative; }
+
+.ribbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ribbons .yellow { stroke: var(--accent); }
+.ribbons .blue { stroke: var(--main); }
+.ribbons .narrow { display: none; }
+
+.photo {
+  position: absolute;
+  bottom: -5rem; /* the panel below covers the cut edge */
+  left: 50%;
+  height: calc(100% + 1rem);
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.words {
+  align-self: center;
+  padding: 5.5rem clamp(1.25rem, 4vw, 3.5rem) 2.5rem clamp(1rem, 2vw, 2rem);
+  font-size: clamp(2.5rem, 5.6vw, 6.5rem);
+}
+
+h1 { font-size: 1em; line-height: 1.16; }
+.line { display: block; white-space: nowrap; }
+
+.chip {
+  display: inline-block;
+  padding: 0 0.16em 0.04em;
+  border-radius: 0.2em;
+  line-height: 1.08;
+}
+.chip.yellow { background: var(--accent); color: var(--text); }
+.chip.blue { background: var(--main); color: var(--background); }
+.words > .chip { font-size: 0.6em; padding: 0.06em 0.3em 0.12em; margin-bottom: 0.35em; }
+.tilt-left { transform: rotate(-6deg); }
+.tilt-right { transform: rotate(-7deg); margin-left: 0.1em; }
+
+/* Rounded blocks at the bottom */
+.lower {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  background: var(--main);
+  border-radius: 3rem 0 0 0;
+}
+
+.strip {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--accent);
+  border-radius: 3rem 3rem 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+}
+
+.panel { padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.25rem, 4vw, 3.5rem); color: var(--background); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.1; margin-bottom: 0.5rem; }
+
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  header { left: 1.25rem; right: auto; top: 1.25rem; flex-direction: row; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(21rem, 1fr); min-height: 0; }
+  .words { grid-row: 1; padding: 5.75rem 1.25rem 0.5rem; font-size: clamp(1.8rem, 9.6vw, 4.5rem); }
+  .figure { grid-row: 2; }
+  .ribbons .wide { display: none; }
+  .ribbons .narrow { display: inline; }
+  .photo { height: calc(100% + 3.5rem); }
+  .lower { grid-template-columns: 1fr; border-radius: 2rem 2rem 0 0; }
+  .strip { display: none; }
+}
