@@ -52,30 +52,58 @@
     </section>
 
     <section class="block">
-      <h2>The problem</h2>
+      <h2>In short</h2>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Students lose track of their allowance, and trackers are too much work to keep up with.</dd></div>
+        <div><dt>My role</dt><dd>Solo designer, working with AI tools. My capstone for the FlyRank UX/UI internship, December 2026.</dd></div>
+        <div><dt>Result</dt><dd>A clickable prototype, tested with three students. All three made the same mistake, so I changed the design.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>The problem and who has it</h2>
       <p>My monthly stipend used to run out in about two weeks. I kept planning to save, but I never had the motivation to track what I spent.</p>
       <p>I asked six students how they handle their allowance, and I wasn’t the only one. One kept a list for four days, then stopped. Another had a spreadsheet that was two weeks behind. A third downloaded a budgeting app and got lost in the categories.</p>
-      <p>So the question wasn’t how to track every peso. It was how to make a tracker that students can fall behind on and still come back to.</p>
+      <p>I designed for the first two groups below. The third set the limits: SumTrack has to work at ₱0, and it never pushes anyone to save.</p>
+      <figure class="wide">
+        <div class="scroll" tabindex="0" role="group" aria-label="Three groups of students with a quote from each: the Start-Stop Saver, the Unsure Starter and the Barely-Enough Survivor. Scrolls sideways on small screens.">
+          <img src="st-personas.webp" alt="Three groups of students with a quote from each: the Start-Stop Saver, the Unsure Starter and the Barely-Enough Survivor." width="1800" height="423" loading="lazy">
+        </div>
+        <figcaption>Three groups from six interviews, in the students’ own words.</figcaption>
+      </figure>
     </section>
 
     <section class="block">
       <h2>What the research said</h2>
       <p>I also looked at 4 competitor apps, 32 store reviews, and 5 studies and reports. Three things shaped the design:</p>
       <ul>
-        <li><strong>Upkeep makes people quit.</strong> In a survey of 56 people who had stopped tracking their money, 57% blamed the work of collecting and combining their data.</li>
-        <li><strong>Coming back is hard.</strong> After a gap, people need help to restart, not a reminder of what they missed.</li>
-        <li><strong>Allowance doesn’t follow the calendar.</strong> The six students get money weekly, every two weeks, monthly, every few days, or whenever there’s extra.</li>
+        <li><strong>Upkeep makes people quit.</strong> In a survey of 56 people who had stopped tracking their money, 57% blamed the work of collecting and combining their data. So the app opens ready for an amount.</li>
+        <li><strong>Coming back is hard.</strong> After a gap, people need help to restart, not a reminder of what they missed. So there is a way to catch up.</li>
+        <li><strong>Allowance doesn’t follow the calendar.</strong> The six students get money weekly, every two weeks, monthly, every few days, or whenever there’s extra. So the app asks when the next one comes.</li>
       </ul>
     </section>
 
     <section class="block">
-      <h2>What I decided</h2>
+      <h2>How the app is organized</h2>
+      <p>Each group of screens answers one question a student asks: How do I start? What did I just spend? Where did it go? Will it last? The last three became the tabs.</p>
+      <figure class="wide">
+        <div class="scroll" tabindex="0" role="group" aria-label="Map of 14 screens in four groups: First run, Log, History and Allowance. Scrolls sideways on small screens.">
+          <img src="st-map.webp" alt="Map of 14 screens in four groups: First run, Log, History and Allowance." width="2000" height="862" loading="lazy">
+        </div>
+        <figcaption>14 screens in 4 groups. Logging happens most often, so the app opens there.</figcaption>
+      </figure>
+      <p>The most important path is coming back after a few missed days. You can log today’s expense right away, fill in the days you remember, or count the money you have now and let the app fix the difference.</p>
+      <figure class="wide">
+        <div class="scroll" tabindex="0" role="group" aria-label="Flow for coming back after a gap, from opening the app to a daily amount that is right again. Scrolls sideways on small screens.">
+          <img src="st-flow.webp" alt="Flow for coming back after a gap, from opening the app to a daily amount that is right again." width="2300" height="536" loading="lazy">
+        </div>
+        <figcaption>Coming back after a gap. The orange path is for days you can’t remember.</figcaption>
+      </figure>
+    </section>
 
-      <h3>Plan to the next allowance, not the end of the month</h3>
-      <p>SumTrack asks how much you have and when the next one comes, then divides it by the days in between. If you don’t know the date, you pick how many days the money should last.</p>
-
-      <h3>Show what’s left before asking what you spent</h3>
-      <p>I compared a draft made by Figma’s AI agent with my own layout. I liked that the draft shows what’s left before you log, so I kept that and added what you already spent today. Its dollars became pesos, and “Travel” became “Fare”.</p>
+    <section class="block">
+      <h2>From first layout to final screens</h2>
+      <p>I compared a draft made by Figma’s AI agent with my own layout. I liked that the draft shows what’s left before you log, so I kept that and added what you already spent today.</p>
       <div class="screens">
         <figure>
           <img src="st-draft-ai.webp" alt="AI wireframe of the Log screen, with amounts in dollars and a Travel category" width="640" height="1389" loading="lazy">
@@ -85,10 +113,29 @@
           <img src="st-draft-mine.webp" alt="My wireframe: left to spend today, already spent today, then amount and category" width="640" height="1280" loading="lazy">
           <figcaption>My first layout</figcaption>
         </figure>
+        <figure>
+          <img src="st-dark.webp" alt="Saved screen in dark mode, with ₱35 left to spend today" width="640" height="1422" loading="lazy">
+          <figcaption>A final screen, in dark mode</figcaption>
+        </figure>
       </div>
+      <p>All the screens share one set of colors, text sizes and parts, so one change reaches every screen. That paid off in the accessibility check: the grayed-out Save button was too faint to read, and changing two shared colors fixed it everywhere.</p>
+      <figure class="wide">
+        <div class="scroll" tabindex="0" role="group" aria-label="The card component in its different states, with rules for when to use each one. Scrolls sideways on small screens.">
+          <img src="st-parts.webp" alt="The card component in its different states, with rules for when to use each one." width="1320" height="668" loading="lazy">
+        </div>
+        <figcaption>One part and its rules. Bright green is only for money you still have.</figcaption>
+      </figure>
+    </section>
 
-      <h3>Let AI draft, and let the student decide</h3>
-      <p>If you miss a few days, you can type what you remember in one go, even in Taglish. AI turns it into a list. It asks when it isn’t sure, never makes up an amount, and saves nothing until you check it. I picked this over reading receipts and a money chat. It’s a design for now, with no real AI behind it yet.</p>
+    <section class="block">
+      <h2>AI inside the app</h2>
+      <p>If you miss a few days, you can type what you remember in one go, even in Taglish, and AI turns it into a list. It’s a design for now, with no real AI behind it yet. Because this is someone’s money, it follows rules:</p>
+      <ul>
+        <li><strong>It drafts, you decide.</strong> Nothing is saved until you check it.</li>
+        <li><strong>It asks when it isn’t sure.</strong> It never makes up an amount.</li>
+        <li><strong>It shows where each item came from.</strong> Your own words sit under every expense.</li>
+        <li><strong>You can skip it.</strong> Adding days by hand is always there.</li>
+      </ul>
       <div class="screens">
         <figure>
           <img src="st-write.webp" alt="Catch-up screen with expenses typed in Taglish in one text box" width="640" height="1422" loading="lazy">
@@ -103,8 +150,11 @@
 
     <section class="block">
       <h2>What testing changed</h2>
-      <p>Three students tried the prototype. All of them finished the task of coming back after a gap without help, but they all made the same mistake first: they typed the ₱400 they still had as an expense. The app saved it without asking.</p>
-      <p>The screen only had a place for money spent, so that’s where they put it. Now the first button on the welcome-back card is “Enter the money I have”. If an amount still looks too big after a gap, the app asks if it’s the money you have now.</p>
+      <p>Three students tried three tasks in the prototype: set it up, log and correct a lunch, and come back after a gap. No one got stuck for good, but two things went wrong for all three.</p>
+      <dl class="facts two-facts">
+        <div><dt>They typed the ₱400 they still had as an expense</dt><dd>The screen only had a place for money spent, and the app saved it without asking. Now the first button is “Enter the money I have”. If an amount still looks too big, the app asks if it’s the money you have now.</dd></div>
+        <div><dt>They paused when changing ₱45 to ₱55</dt><dd>The likely reason: Undo brought the old amount back, and it had to be deleted first. Now the button says “Undo and retype”, and the box starts empty.</dd></div>
+      </dl>
       <div class="screens">
         <figure>
           <img src="st-before.webp" alt="Before: the welcome-back card only offers Catch up, above an amount field" width="360" height="800" loading="lazy">
@@ -118,21 +168,33 @@
     </section>
 
     <section class="block">
-      <h2>Who did what</h2>
-      <p>I worked with AI through the whole project, so here is the split.</p>
-      <dl class="did">
-        <div><dt>Me</dt><dd>The problem, the name, the talks with students, the first layouts of the two main screens, the choice of AI feature and logo, the test sessions, and the final say on suggestions.</dd></div>
-        <div><dt>AI</dt><dd>Claude gathered and sorted the desk research, and built the screens, components and prototype in Figma. It checked the personas, which DeepSeek drafted first, against the students’ answers, and helped me write this page.</dd></div>
+      <h2>How I worked with AI</h2>
+      <dl class="facts">
+        <div><dt>Where it helped</dt><dd>Claude gathered and sorted the desk research, built the screens, parts and prototype in Figma, and helped me write this page. DeepSeek drafted the personas. Figma’s AI made wireframe drafts and small illustrations.</dd></div>
+        <div><dt>Where it failed</dt><dd>DeepSeek’s first draft of the personas and their journey sounded right, but parts of it weren’t. Claude checked all 50 claims against the interviews, and I reviewed five. 24 needed edits, 5 were removed, and 6 quotes had the wrong words. It even gave the students “claustrophobia”. No one had said that.</dd></div>
+        <div><dt>What stayed human</dt><dd>The problem, the student interviews, my layouts of the two main screens, the test sessions, and choices like the AI feature, the logo, and which suggestions to turn down.</dd></div>
       </dl>
     </section>
 
+    <section class="block with-screen">
+      <div>
+        <h2>The decision I would defend</h2>
+        <p>Keeping the category bars on the Catch up screen. Claude suggested removing them, because another screen already shows the same bars and Catch up is the longest screen in the app.</p>
+        <p>I said no. When you’re filling in missed days, you shouldn’t have to remember your categories from another screen.</p>
+        <h2 class="next">The thing I would do differently</h2>
+        <p>I would test one person at a time. My three students tried the prototype together, so they may have influenced each other. When all three make the same mistake, I can’t tell if that’s three signs or one.</p>
+      </div>
+      <div class="screens">
+        <figure>
+          <img src="st-catchup.webp" alt="Catch up screen with missed days on top and category bars at the bottom" width="640" height="1970" loading="lazy">
+          <figcaption>The bars I kept, at the bottom of Catch up.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="block">
-      <h2>What I still don’t know</h2>
-      <ul>
-        <li>I tested the three students at the same time, so they may have influenced each other. Next time, one at a time.</li>
-        <li>The fixes haven’t been tested with new people yet.</li>
-        <li>My goal was for 4 out of 5 people to log an expense in under 15 seconds. I haven’t timed that yet.</li>
-      </ul>
+      <h2>Where it stands</h2>
+      <p>SumTrack is a tested prototype, not a finished app. The biggest problem from testing now has a fix, but new people still need to try it. My goal is for 4 out of 5 students to log an expense in under 15 seconds, and I haven’t timed that yet. That’s the next test.</p>
     </section>
   </main>
 
