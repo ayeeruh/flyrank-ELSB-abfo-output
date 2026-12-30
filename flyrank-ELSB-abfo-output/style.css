@@ -39,6 +39,7 @@ header {
   display: grid;
   grid-template-columns: 45fr 55fr;
   min-height: max(36rem, 84vh);
+  clip-path: inset(0 0 -5rem 0); /* stop the ribbons behind the blue panel, before the next heading */
 }
 
 .figure { position: relative; }
