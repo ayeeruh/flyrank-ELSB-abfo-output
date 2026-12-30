@@ -9,17 +9,13 @@
 * { box-sizing: border-box; margin: 0; }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   background: var(--background);
   color: var(--text);
   font: 1.25rem/1.45 Figtree, system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-h1, h2, .chip, .strip {
+h1, h2, h3, .chip, .strip, .button {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -38,14 +34,11 @@ header {
   font-weight: 600;
 }
 
-main { flex: 1; display: flex; flex-direction: column; }
-
 /* Photo and headline */
 .hero {
-  flex: 1;
   display: grid;
   grid-template-columns: 45fr 55fr;
-  min-height: 34rem;
+  min-height: max(36rem, 84vh);
 }
 
 .figure { position: relative; }
@@ -91,7 +84,20 @@ h1 { font-size: 1em; line-height: 1.16; }
 .tilt-left { transform: rotate(-6deg); }
 .tilt-right { transform: rotate(-7deg); margin-left: 0.1em; }
 
-/* Rounded blocks at the bottom */
+/* Buttons */
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; font-size: 1.15rem; }
+.button {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--main);
+  border-radius: 0.8rem;
+  color: var(--main);
+  text-decoration: none;
+}
+.button.yellow { background: var(--accent); border-color: var(--accent); color: var(--text); }
+.button:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+
+/* Who I am: rounded blue block */
 .lower {
   position: relative;
   display: grid;
@@ -110,8 +116,38 @@ h1 { font-size: 1em; line-height: 1.16; }
 }
 
 .panel { padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.25rem, 4vw, 3.5rem); color: var(--background); }
-h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.1; margin-bottom: 0.5rem; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.1; margin-bottom: 0.75rem; }
 
+h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
+.panel p { max-width: 42em; }
+
+/* Building, finished work and posts */
+.block { max-width: 78rem; margin: 0 auto; padding: 4.5rem clamp(1.25rem, 4vw, 3.5rem) 0; }
+.block h2 { margin-bottom: 1.5rem; }
+.block a { color: var(--main); font-weight: 600; }
+.two, .three { display: grid; gap: 1.75rem; }
+.two { grid-template-columns: 1fr 1fr; }
+.three { grid-template-columns: 1fr 1fr 1fr; font-size: 1.1rem; }
+.three img { display: block; width: 100%; height: auto; border-radius: 1rem; margin-bottom: 1rem; }
+.three p + p { margin-top: 0.5rem; }
+.now { background: #fff; border: 2px solid var(--main); border-radius: 1.5rem; padding: 1.75rem; }
+.status { margin-top: 1rem; font-weight: 600; color: var(--main); }
+.empty { border: 2px dashed var(--main); border-radius: 1.5rem; padding: 1.75rem; }
+
+/* Contact and links */
+footer {
+  margin-top: 5rem;
+  padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--main);
+  color: var(--background);
+  border-radius: 3rem 3rem 0 0;
+}
+footer .button:not(.yellow) { border-color: var(--background); color: var(--background); }
+footer a:focus-visible { outline-color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 0.4rem 0; color: var(--background); }
+
+/* Phones and tall screens */
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
   header { left: 1.25rem; right: auto; top: 1.25rem; flex-direction: row; }
   .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(21rem, 1fr); min-height: 0; }
@@ -122,4 +158,10 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.1; margin-bottom: 0.
   .photo { height: calc(100% + 3.5rem); }
   .lower { grid-template-columns: 1fr; border-radius: 2rem 2rem 0 0; }
   .strip { display: none; }
+  .buttons { margin-top: 1.25rem; }
+  footer { border-radius: 2rem 2rem 0 0; }
+}
+
+@media (max-width: 900px) {
+  .two, .three { grid-template-columns: 1fr; }
 }
