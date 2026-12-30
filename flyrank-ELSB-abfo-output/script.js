@@ -22,8 +22,21 @@ function findProblem() {
   return form.querySelector('[aria-invalid="true"]');
 }
 
+// Remembers the last message that was sent, even after a reload, so the same one can't go out twice
+let lastSent = "";
+try { lastSent = sessionStorage.getItem("lastSent") || ""; } catch { /* storage is blocked: remember until reload */ }
+
+function remember(message) {
+  lastSent = message;
+  try { sessionStorage.setItem("lastSent", message); } catch { /* same as above */ }
+}
+
+let sending = false;
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault(); // stop the browser from opening a new page
+
+  if (sending) return; // a second tap while the first is still going out
 
   const problem = findProblem();
   if (problem) {
@@ -32,7 +45,14 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  button.disabled = true; // prevents sending twice
+  const typed = [nameBox, emailBox, messageBox].map((box) => box.value.trim()).join("\n");
+  if (typed === lastSent) {
+    note.textContent = "I already have this message, so it wasn’t sent again. I’ll reply by email.";
+    return;
+  }
+
+  sending = true;
+  button.disabled = true;
   note.textContent = "Sending…";
 
   // Stop waiting after 15 seconds, so a bad connection can't freeze the form
@@ -51,14 +71,13 @@ form.addEventListener("submit", async (event) => {
       note.textContent = "Not sent yet. Please fix the marked boxes.";
       mark(emailBox, "This address wasn’t accepted. Please check it.");
       emailBox.focus();
-      button.disabled = false;
-      clearTimeout(timer);
-      return;
+    } else if (!answer.ok) {
+      throw new Error("Formspree did not accept the message");
+    } else {
+      remember(typed);
+      form.reset();
+      note.textContent = "Thank you! Your message was sent. I’ll reply by email.";
     }
-    if (!answer.ok) throw new Error("Formspree did not accept the message");
-
-    form.reset();
-    note.textContent = "Thank you! Your message was sent. I’ll reply by email.";
   } catch (error) {
     // What they typed stays in the form, so nothing is lost
     note.textContent = stopper.signal.aborted
@@ -67,5 +86,6 @@ form.addEventListener("submit", async (event) => {
   }
 
   clearTimeout(timer);
+  sending = false;
   button.disabled = false;
 });
