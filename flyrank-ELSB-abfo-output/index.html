@@ -3,8 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aira Bianca Ordaniel</title>
-  <meta name="description" content="I turn my own designs into working web pages.">
+  <title>Aira Bianca Ordaniel | Designer who builds web pages</title>
+  <meta name="description" content="I’m Aira, a designer and 4th-year IT student in Bataan, Philippines. I turn my own designs into working web pages. See my work and message me.">
+  <!-- Proves to Google that this site is mine -->
+  <meta name="google-site-verification" content="T1K5mtcrf-JcaDzNbbkSlFJnEXmr2qKOMN-2j2tOLwE">
+  <link rel="canonical" href="https://airaordaniel.vercel.app/">
+
+  <!-- The preview card people see when this link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://airaordaniel.vercel.app/">
+  <meta property="og:title" content="Aira Bianca Ordaniel | Designer who builds web pages">
+  <meta property="og:description" content="I turn my own designs into working web pages.">
+  <meta property="og:image" content="https://airaordaniel.vercel.app/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aira in a navy blazer beside the words: I’m Aira, I turn my own designs into working web pages">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,13 +136,16 @@
     <!-- The form. "action" is the Formspree address that receives the message. -->
     <form id="contact-form" action="https://formspree.io/f/moewbald" method="POST">
       <label for="name">Your name</label>
-      <input id="name" name="name" type="text" autocomplete="name" required>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-error" required>
+      <p class="error" id="name-error"></p>
 
       <label for="email">Your email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern=".+@.+\..+" title="Use a full address, like name@example.com" aria-describedby="email-error" required>
+      <p class="error" id="email-error"></p>
 
       <label for="message">Your message</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
+      <textarea id="message" name="message" rows="5" maxlength="5000" aria-describedby="message-error" required></textarea>
+      <p class="error" id="message-error"></p>
 
       <!-- Hidden trap: people never see it, but spam bots fill it in -->
       <input class="trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">

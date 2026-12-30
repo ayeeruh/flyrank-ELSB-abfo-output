@@ -127,6 +127,7 @@ h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
 .block h2 { margin-bottom: 1.5rem; }
 .block a { display: inline-block; padding: 0.7rem 0; color: var(--main); font-weight: 600; } /* padding = finger-sized link */
 .two, .three { display: grid; gap: 1.75rem; }
+.two > *, .three > * { min-width: 0; overflow-wrap: anywhere; } /* long words wrap instead of widening the page */
 .two { grid-template-columns: 1fr 1fr; }
 .three { grid-template-columns: 1fr 1fr 1fr; font-size: 1.1rem; }
 .three img { display: block; width: 100%; height: auto; border-radius: 1rem; margin-bottom: 1rem; }
@@ -170,6 +171,10 @@ textarea { resize: vertical; }
 input:focus-visible, textarea:focus-visible, form .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 form .button { justify-self: start; font-size: 1.15rem; cursor: pointer; }
 form .button:disabled { opacity: 0.6; cursor: wait; }
+/* Points at the box that needs fixing */
+[aria-invalid="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.error { margin-bottom: 0.75rem; color: var(--accent); font-weight: 600; }
+.error:empty { display: none; }
 .trap { display: none; }
 #form-note { min-height: 1.5em; }
 
@@ -182,6 +187,7 @@ form .button:disabled { opacity: 0.6; cursor: wait; }
   .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(21rem, 1fr); min-height: 0; }
   .words { grid-row: 1; padding: 5.75rem 1.25rem 0.5rem; font-size: clamp(1.8rem, 9.6vw, 4.5rem); }
   .figure { grid-row: 2; }
+  .line { white-space: normal; } /* tiny screens and enlarged text: wrap instead of getting cut off */
   .ribbons .wide { display: none; }
   .ribbons .narrow { display: inline; }
   .photo { height: calc(100% + 3.5rem); }
@@ -218,3 +224,7 @@ form .button:disabled { opacity: 0.6; cursor: wait; }
   form .button { font-size: 1.0625rem; }
   .links { gap: 0 1.5rem; margin-top: 0.75rem; }
 }
+
+/* Page not found (404.html) */
+.lost { max-width: 40rem; margin: 0 auto; padding: 9rem 1.25rem 4rem; }
+.lost h1 { font-size: clamp(2.25rem, 8vw, 4rem); line-height: 1.16; margin-bottom: 1rem; }
