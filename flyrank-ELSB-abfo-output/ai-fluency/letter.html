@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dear Week 1 me | Aira Bianca Ordaniel</title>
+  <!-- For my reviewers: keep this page out of search results -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .top h1 { font-size: clamp(2.25rem, 6vw, 4.25rem); line-height: 1.1; margin-bottom: 1rem; }
+    .case main ul.list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--main); }
+    .case main .list li { max-width: none; margin: 0; display: grid; grid-template-columns: 27rem 1fr 14rem; gap: 0.25rem 1.75rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px solid #C9D2E8; }
+    .kind, .from, .list em { font-size: 1rem; font-style: normal; }
+    .list strong { display: inline-block; padding: 0.7rem 0; }
+    .from { text-align: right; } .case .block .list p + p { margin-top: 0; }
+    @media (max-width: 900px) { .case main .list li { grid-template-columns: 1fr; padding: 0.5rem 0 1rem; } .from { text-align: left; } .block .name a { padding-bottom: 0.2rem; } .case main .list .from { margin-top: 0.1rem; } }
+    .letter h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; } .letter ol { padding-left: 1.4em; }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="case">
+  <header class="case-header"><a href="/"><img src="/logo.png" alt="" width="44" height="44"><span>Aira Bianca Ordaniel</span></a></header>
+  <main>
+    <section class="block top letter">
+<h1>Dear Week 1 me</h1>
+<h2>What you set out to do</h2>
+<p>Your CV lists design and tech as two separate skills, and you want one page that proves you can do both. You also wrote in your FL-01 audit that an organization email often takes you 1 to 3 hours, depending on your attention span. You want AI to bring that down to 30 minutes.</p>
+<p>You will get your page. The emails will surprise you.</p>
+<h2>What really happened</h2>
+<p><strong>The email pipeline didn’t save the time you expected.</strong> You will build it in four steps and run five real emails through it. It will average about 1 minute 30 seconds. By hand, you average about 1 minute 38 seconds. The 1 to 3 hours won’t show up at all, because you timed only the writing, with your notes ready.</p>
+<p>But it will catch a deadline that had already passed, a missing sender and an unclear request. In the email you write by hand, you will forget the event’s name and type the wrong deadline. So the pipeline’s real job is to catch mistakes, not to save hours.</p>
+<p><strong>The agent will need four versions.</strong> The pipeline can say that a task is unclear, but it can’t look for the answer. So you will build an agent that reads your event files in Google Drive and gives a source for each fact. Version 1 will say READY for an email that never tells members where to register. Version 2 will bring your answers from the old email into the new one, even your typo. On the day you build it, it will pass only five of your seven tests, one below your own passing score. You will write that down instead of hiding it. The next day, version 4 will reach six. The last test only partly passes: the agent warns you about personal information together with the draft, not before it.</p>
+<p><strong>Your portfolio will say only half of your claim.</strong> You will ask one person to look at it, and they will see more of a designer than a developer. So you will add what you designed and what you built to your projects. Their answer: “oh yes!! much better.”</p>
+<h2>What changed in how you work</h2>
+<p>Your first prompt for the portfolio was “Help me with my portfolio website.” Claude gave no advice, only a card of questions. Now you say who will read it, what they already know, the one thing they should do, and the format you want.</p>
+<p>In the pipeline, you typed your organization’s name and other facts again for a new email. Now the facts that don’t change stay in one file, and the agent checks that file before it asks you.</p>
+<p>You also skipped the questions Claude asked you. Two of your emails reached the last step with empty placeholders because of that. Now an email with an open question is not ready to send.</p>
+<h2>Three things to carry with you</h2>
+<ol>
+<li><strong>Context beats clever wording.</strong> In your FL-02 test, adding the real situation improved the email more than any other change.</li>
+<li><strong>Give AI a way to say “not ready,” and keep the last check for yourself.</strong> Your agent can’t send emails. It copies any name you type, even a wrong one, so you still read everything before it goes out.</li>
+<li><strong>Test with real people and real devices.</strong> Your contact form worked until you used it on your own iPhone and two identical emails arrived. Your reviewer saw at first look that your building side was missing.</li>
+</ol>
+<h2>What you’d build next</h2>
+<p>A live website for your organization, with its events and history for each term. The reminder is already in your calendar for January 16, 2027.</p>
+<p>For the agent, you still need to move the personal information warning before the draft, then test it with more real events. Each test has only one run on version 4.</p>
+<p>You started with a CV that lists two skills. Now you have a link that shows both.</p>
+<p>Aira</p>
+<p><em>Claude helped me draft this letter from my own build logs, test results and answers.</em></p>
+    <p><a href="./">Everything I made in the track</a></p>
+    </section>
+  </main>
+  <footer><h2>Questions about any of this?</h2><p><a class="button yellow" href="/#contact">Message me</a></p></footer>
+</body>
+</html>
