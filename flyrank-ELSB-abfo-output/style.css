@@ -131,6 +131,12 @@ h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
 .three { grid-template-columns: 1fr 1fr 1fr; font-size: 1.1rem; }
 .three img { display: block; width: 100%; height: auto; border-radius: 1rem; margin-bottom: 1rem; }
 .three p + p { margin-top: 0.5rem; }
+/* What I designed and what I built, side by side */
+.did { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; border: 2px solid var(--main); border-radius: 1rem; overflow: hidden; font-size: 1rem; line-height: 1.35; }
+.did div { padding: 0.75rem 0.9rem; background: #fff; }
+.did div + div { background: var(--main); color: var(--background); }
+.did dt { font-weight: 600; }
+.did dd { margin: 0.15rem 0 0; }
 .now { background: #fff; border: 2px solid var(--main); border-radius: 1.5rem; padding: 1.75rem; }
 .status { margin-top: 1rem; font-weight: 600; color: var(--main); }
 .empty { border: 2px dashed var(--main); border-radius: 1.5rem; padding: 1.75rem; }
