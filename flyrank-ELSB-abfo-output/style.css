@@ -124,7 +124,7 @@ h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
 /* Building, finished work and posts */
 .block { max-width: 78rem; margin: 0 auto; padding: 4.5rem clamp(1.25rem, 4vw, 3.5rem) 0; }
 .block h2 { margin-bottom: 1.5rem; }
-.block a { color: var(--main); font-weight: 600; }
+.block a { display: inline-block; padding: 0.7rem 0; color: var(--main); font-weight: 600; } /* padding = finger-sized link */
 .two, .three { display: grid; gap: 1.75rem; }
 .two { grid-template-columns: 1fr 1fr; }
 .three { grid-template-columns: 1fr 1fr 1fr; font-size: 1.1rem; }
@@ -137,7 +137,8 @@ h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
 /* Contact and links */
 footer {
   margin-top: 5rem;
-  padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem);
+  /* on wide screens, line up with the 78rem sections above */
+  padding: 3.5rem max(clamp(1.25rem, 4vw, 3.5rem), calc((100% - 78rem) / 2 + 3.5rem));
   background: var(--main);
   color: var(--background);
   border-radius: 3rem 3rem 0 0;
@@ -166,7 +167,7 @@ form .button:disabled { opacity: 0.6; cursor: wait; }
 #form-note { min-height: 1.5em; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; padding: 0; list-style: none; }
-.links a { display: inline-block; padding: 0.4rem 0; color: var(--background); }
+.links a { display: inline-block; padding: 0.6rem 0; color: var(--background); }
 
 /* Phones and tall screens */
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
@@ -185,4 +186,28 @@ form .button:disabled { opacity: 0.6; cursor: wait; }
 
 @media (max-width: 900px) {
   .two, .three { grid-template-columns: 1fr; }
+}
+
+/* Phones: smaller type and tighter spacing, so there is less to scroll */
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; line-height: 1.5; } /* 17px: smaller, still easy to read */
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+  .words { padding-top: 5rem; }
+  .hero { grid-template-rows: auto minmax(18rem, 1fr); }
+  .buttons { gap: 0.4rem; font-size: 0.9375rem; } /* all three fit on one line */
+  .button { padding: 0.6rem 0.65rem; }
+  .block { padding-top: 2.75rem; }
+  .block h2 { margin-bottom: 1rem; }
+  .two { gap: 1rem; }
+  .three { font-size: 1rem; }
+  .three img { margin-bottom: 0.75rem; }
+  .now, .empty { padding: 1.25rem; border-radius: 1.25rem; }
+  .status { margin-top: 0.5rem; }
+  footer { margin-top: 3rem; padding: 2.25rem 1.25rem; }
+  form { gap: 0.35rem; margin-top: 1.25rem; }
+  input, textarea { margin-bottom: 0.5rem; padding: 0.6rem 0.8rem; }
+  textarea { height: 7rem; }
+  form .button { font-size: 1.0625rem; }
+  .links { gap: 0 1.5rem; margin-top: 0.75rem; }
 }
