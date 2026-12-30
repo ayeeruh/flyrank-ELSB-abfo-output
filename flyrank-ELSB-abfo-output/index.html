@@ -42,7 +42,7 @@
           <span class="line">working web pages</span>
         </h1>
         <p class="buttons">
-          <a class="button yellow" href="mailto:airabiancaordaniel616@gmail.com">Email me</a>
+          <a class="button yellow" href="#contact">Message me</a>
           <a class="button" href="https://calendly.com/airabiancaordaniel616/30min">Book a call</a>
           <a class="button" href="cv-aira-ordaniel.pdf">See my CV</a>
         </p>
@@ -69,7 +69,7 @@
         </article>
         <article class="now">
           <h3>This website</h3>
-          <p>I’m rebuilding my portfolio here, one part at a time, with plain HTML and CSS.</p>
+          <p>I’m rebuilding my portfolio here, one part at a time, with plain HTML, CSS and a little JavaScript.</p>
           <p class="status">Live, and still growing.</p>
         </article>
       </div>
@@ -109,15 +109,34 @@
   <footer id="contact">
     <h2>Need a designer who can also build?</h2>
     <p>Tell me what you’re making and where you need help.</p>
-    <p class="buttons">
-      <a class="button yellow" href="mailto:airabiancaordaniel616@gmail.com">Email me</a>
-      <a class="button" href="https://calendly.com/airabiancaordaniel616/30min">Book a call</a>
-    </p>
+
+    <!-- The form. "action" is the Formspree address that receives the message. -->
+    <form id="contact-form" action="https://formspree.io/f/moewbald" method="POST">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <!-- Hidden trap: people never see it, but spam bots fill it in -->
+      <input class="trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="button yellow" type="submit">Send message</button>
+      <p id="form-note" role="status"></p>
+    </form>
+
     <ul class="links">
+      <li><a href="mailto:airabiancaordaniel616@gmail.com">Email</a></li>
+      <li><a href="https://calendly.com/airabiancaordaniel616/30min">Book a call</a></li>
       <li><a href="https://www.linkedin.com/in/aira-ordaniel/">LinkedIn</a></li>
       <li><a href="https://github.com/ayeeruh">GitHub</a></li>
       <li><a href="cv-aira-ordaniel.pdf">CV (PDF)</a></li>
     </ul>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
